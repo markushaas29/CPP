@@ -15,14 +15,14 @@ class Invoice_2026
 			std::cout<<"\nAQ 2026\n"<<aq->Count()<<std::endl;
 			
 			auto hall = std::make_unique<Hall<HallOne>>(tokenFactory,elementFactory,visitorFactory,path);
-			auto hallM = (*hall)(Year(2026),bM). template To<Quantity<Sum>>();
+			auto hallM = (*hall)(y,bM). template To<Quantity<Sum>>();
 			assert(hallM[0][0]().Equals(Quantity<Sum>{680.40},0.01));
 			assert(hallM[0][1]().Equals(Quantity<Sum>{2653.2},0.01));
-			assert(hall->Value(Year(2026),bM).Equals(Quantity<Sum>{3333.6},0.01));
+			assert(hall->Value(y,bM).Equals(Quantity<Sum>{3333.6},0.01));
 			
 			auto hall2 = std::make_unique<Hall<HallTwo>>(tokenFactory,elementFactory,visitorFactory,path);
 			(*hall2)(Year(2024),bM). template To<Quantity<Sum>>();
-			auto hallM2 = (*hall2)(Year(2026),bM). template To<Quantity<Sum>>();
+			auto hallM2 = (*hall2)(y,bM). template To<Quantity<Sum>>();
 //			assert(hallM2[0][0]().Equals(Quantity<Sum>{1350},0.01));
 //			assert(hallM2[0][1]().Equals(Quantity<Sum>{990},0.01));
 //			assert(hall2->Value(Year(2023),bM).Equals(Quantity<Sum>{2340},0.01));
@@ -38,15 +38,15 @@ class Invoice_2026
 			auto calculatorM = ExtraCostsCalculator<Middle>(account, tokenFactory,elementFactory,visitorFactory,path);
 			auto calculatorT = ExtraCostsCalculator<Top>(account, tokenFactory,elementFactory,visitorFactory,path);
 
-			auto aB26 = calculatorB.AdvancedItems(Year{2026});
+			auto aB26 = calculatorB.AdvancedItems(y);
 			assert(aB26[0][0]()->Data()=="Miete");
 			assert(aB26[0][1]()->Data()=="Heiznebenkosten");
 			assert(aB26[0][2]()->Data()=="Nebenkosten");
 			assert(*aB26[1][0]()==Quantity<Sum>{500});
 			assert(*aB26[1][1]()==Quantity<Sum>{135});
 			assert(*aB26[1][2]()==Quantity<Sum>{67});
-			auto mB2026 = calculatorB(Year{2026}, bM). template To<Quantity<Sum>>();
-			auto costs = calculatorB.Costs(Year{2026}, bM);//. template To<Quantity<Sum>>();
+			auto mB2026 = calculatorB(y, bM). template To<Quantity<Sum>>();
+			auto costs = calculatorB.Costs(y, bM);//. template To<Quantity<Sum>>();
 	  		std::cout<<"Costs \n"<<costs<<std::endl;
 //			assert(mB2026[0][0]().Equals(Quantity<Sum>{-115.45},0.01));
 //			assert(mB2026[0][1]().Equals(Quantity<Sum>{-115.45},0.01));
@@ -55,15 +55,15 @@ class Invoice_2026
 //	  		assert(mB2026[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
 //	  		//assert(mB2026[0][5]().Equals(Quantity<Sum>{-252.59},0.01));
 	
-			auto aM26 = calculatorM.AdvancedItems(Year{2026});
+			auto aM26 = calculatorM.AdvancedItems(y);
 			assert(aM26[0][0]()->Data()=="Miete");
 			assert(aM26[0][1]()->Data()=="Heiznebenkosten");
 			assert(aM26[0][2]()->Data()=="Nebenkosten");
 			assert(*aM26[1][0]()==Quantity<Sum>{600});
 			assert(*aM26[1][1]()==Quantity<Sum>{0});
 			assert(*aM26[1][2]()==Quantity<Sum>{310});
-	  		auto mM2026 = calculatorM(Year{2026}, bM). template To<Quantity<Sum>>();
-			auto advanced = calculatorM.AdvancedItems(Year{2026})[1];
+	  		auto mM2026 = calculatorM(y, bM). template To<Quantity<Sum>>();
+			auto advanced = calculatorM.AdvancedItems(y)[1];
 //	  		assert(mM2026[0][0]().Equals(Quantity<Sum>{-173.18},0.01));
 //				assert(mM2026[0][1]().Equals(Quantity<Sum>{-173.18},0.01));
 //	  		assert(mM2026[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
@@ -71,7 +71,7 @@ class Invoice_2026
 //	  		assert(mM2026[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
 //				assert(mM2026[0][5]().Equals(Quantity<Sum>{-252,59.18},0.01));
 	
-	  		auto mT2026 = calculatorT(Year{2026}, bM). template To<Quantity<Sum>>();
+	  		auto mT2026 = calculatorT(y, bM). template To<Quantity<Sum>>();
 //	  		assert(mT2026[0][0]().Equals(Quantity<Sum>{-57.73},0.01));
 //				assert(mT2026[0][1]().Equals(Quantity<Sum>{-57.73},0.01));
 //	  		assert(mT2026[0][2]().Equals(Quantity<Sum>{-1079.52},0.01));
@@ -79,17 +79,17 @@ class Invoice_2026
 //	  		assert(mT2026[0][4]().Equals(Quantity<Sum>{-145.05},0.01));
 //				assert(mT2026[0][5]().Equals(Quantity<Sum>{-57.73},0.01));
 //			
-//			auto hC = std::make_unique<HallCurrentCalculator>(tokenFactory,elementFactory,visitorFactory,path);
-//			
-//			auto hC23 = (*hC)(Year(2023),bM). template To<Quantity<Sum>>();
-//			assert(hC->Value(Year{2023}).Equals(Quantity<Sum>{-124.31},0.01));
-//			
-//			auto hC24 = (*hC)(Year(2024),bM). template To<Quantity<Sum>>();
-//			assert(hC24[0][0]().Equals(Quantity<Sum>{-202.01},0.01));
-//			
-//			auto hC25 = (*hC)(Year(2026),bM). template To<Quantity<Sum>>();
+			auto hC = std::make_unique<HallCurrentCalculator>(tokenFactory,elementFactory,visitorFactory,path);
+			
+			auto hC23 = (*hC)(Year(2023),bM). template To<Quantity<Sum>>();
+			assert(hC->Value(Year{2023}).Equals(Quantity<Sum>{-124.31},0.01));
+			
+			auto hC24 = (*hC)(Year(2024),bM). template To<Quantity<Sum>>();
+			assert(hC24[0][0]().Equals(Quantity<Sum>{-202.01},0.01));
+			
+			auto hC25 = (*hC)(y,bM). template To<Quantity<Sum>>();
 //			assert(hC25[0][0]().Equals(Quantity<Sum>{-227.73},0.01));
-//			TypeCounts<Date,IBAN,BIC,Year,Quantity<Sum>, Quantity<Volume>>::Exec<0>();
+			TypeCounts<Date,IBAN,BIC,Year,Quantity<Sum>, Quantity<Volume>>::Exec<0>();
 		
 			auto e2 = std::chrono::steady_clock::now();
 			std::cout << "2026 Time Bottom  :"<< std::chrono::duration_cast<std::chrono::milliseconds> (e2 - b1).count() << "[ms]" << std::endl;
