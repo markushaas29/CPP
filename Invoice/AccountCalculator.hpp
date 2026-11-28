@@ -176,6 +176,7 @@ class HallCurrentCalculator: public AccountCalculatorBase
 	using Base = AccountCalculatorBase;
 public:
 	HallCurrentCalculator(std::shared_ptr<Factory<IToken>> fT,std::shared_ptr<Factory<IElement>> fE,std::shared_ptr<Factory<BaseVisitor>> fB, const std::string& p): Base{fT,fE,fB,p} {};
+    decltype(auto) Output(const Year& y, const HtmlBuilder<German>& f) { return getTokens(y,f); }
 private:
 	virtual Matrix<2,MatrixDescriptor<2,std::shared_ptr<IElement>>> getTokens(const Year& y, const HtmlBuilder<German>& f, std::unique_ptr<IAccountQuery> = std::make_unique<ExtraCostQuery>()) const
 	{

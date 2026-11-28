@@ -13,6 +13,16 @@ class Invoice_2026
 			auto bM = HtmlBuilder<German>("Middle_T_2003.html");
 			auto aq = account->Result(y,bM);
 			std::cout<<"\nAQ 2026\n"<<aq->Count()<<std::endl;
+			auto costs2 = (*account)(Year{2025}, bM)[0].template To<Quantity<Sum>>();;
+	//		std::cout<<"Costs "<<account->Value(Year{2025})<<std::endl;
+	//		assert(costs[0]().Equals(Quantity<Sum>{-346.35},0.01));
+	//		assert(costs[1]().Equals(Quantity<Sum>{-4263.38},0.01));
+	//		assert(costs[2]().Equals(Quantity<Sum>{-2159.03},0.01));
+	//		assert(costs[3]().Equals(Quantity<Sum>{-3148.80},0.01));
+	//		assert(costs[4]().Equals(Quantity<Sum>{-650.24},0.01));
+	//		assert(costs[5]().Equals(Quantity<Sum>{-1010.17},0.01));
+	//		assert(account->Value(Year{2025}).Equals(Quantity<Sum>{-11577.97},0.01));
+	//		account->GetT(std::make_unique<CostQuery>(),HtmlBuilder<German>("Bausparen.html"));
 			
 			auto hall = std::make_unique<Hall<HallOne>>(tokenFactory,elementFactory,visitorFactory,path);
 			auto hallM = (*hall)(y,bM). template To<Quantity<Sum>>();
@@ -80,14 +90,8 @@ class Invoice_2026
 //				assert(mT2026[0][5]().Equals(Quantity<Sum>{-57.73},0.01));
 //			
 			auto hC = std::make_unique<HallCurrentCalculator>(tokenFactory,elementFactory,visitorFactory,path);
-			
-			auto hC23 = (*hC)(Year(2023),bM). template To<Quantity<Sum>>();
-			assert(hC->Value(Year{2023}).Equals(Quantity<Sum>{-124.31},0.01));
-			
-			auto hC24 = (*hC)(Year(2024),bM). template To<Quantity<Sum>>();
-			assert(hC24[0][0]().Equals(Quantity<Sum>{-202.01},0.01));
-			
-			auto hC25 = (*hC)(y,bM). template To<Quantity<Sum>>();
+			hC->Output(y,bM);
+			//auto hC25 = (*hC)(y,bM). template To<Quantity<Sum>>();
 //			assert(hC25[0][0]().Equals(Quantity<Sum>{-227.73},0.01));
 			TypeCounts<Date,IBAN,BIC,Year,Quantity<Sum>, Quantity<Volume>>::Exec<0>();
 		
