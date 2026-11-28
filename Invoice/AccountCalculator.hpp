@@ -190,6 +190,6 @@ private:
 	        }, 
 	    };
 				
-		return Base::exec(y,f,fUnits,"HallCurrent_");
+		return Base::exec(y,f,fUnits,"HallCurrent_" + y.ToString());
 	}
 };
