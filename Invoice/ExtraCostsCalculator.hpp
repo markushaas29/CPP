@@ -216,13 +216,13 @@ private:
 		divs->Add(Html<DivTag>(resultSum(),std::make_unique<Css<Style<FontWeight,Bold>, Style<Margin,Px<100>>, Style<FontSize,Px<40>>>>()));
 		divs->Add(Html<DivTag>(Text{"Bitte überweisen Sie den Betrag innerhalb von " + Day{14}.Data()  + " Tagen auf das unten genannte Konto."},std::make_unique<Css<Style<MarginTop,Px<100>>, Style<FontSize,Px<25>>>>()));
 		auto inv = ExtraCostInvoice(MatrixFormatter(address).Lines(),std::move(divs),path, std::to_string(S::Index)+"_"+y.ToString()+"_Nebenkosten");
-		inv.exec();
+		inv.exec(y);
 		auto inv2 = RentContract(MatrixFormatter(address).Lines(), Header{"Mietvertrag"}, Text{"ABC"}, Quantity<Sum>{500}, path, std::to_string(S::Index)+"_"+"Mietvertrag");
-		inv2.exec();
+		inv2.exec(y);
 		auto m = Message(MatrixFormatter(address).Lines(), Header{"Header"}, Text{"Text"},"//home//markus//Dokumente//cpp/CSV_Files//Templates");
-		m.exec();
+		m.exec(y);
 		auto r = Reminder(MatrixFormatter(address).Lines(), Header{"Mahnung"}, Text{"Text"},"//home//markus//Dokumente//cpp/CSV_Files//Templates");
-		r.exec();
+		r.exec(y);
 //		auto inv3 = Invoice(MatrixFormatter(address).Lines(), Header{"Widerruf"}, Text{"Hiermit lege ich Widerruf auf ihr Schreiben vom 4.1.2026 ein"}, Quantity<Sum>{500}, path, "Widerruf_");
 //		inv3.exec();
 		
