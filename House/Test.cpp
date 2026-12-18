@@ -28,6 +28,7 @@
 #include "2024.hpp"
 #include "2025.hpp"
 #include "2026.hpp"
+#include "2027.hpp"
 
 class HouseTest
 {
@@ -80,6 +81,7 @@ class HouseTest
 			TypeCounts<Date,IBAN,BIC,Year,Quantity<Sum>, Quantity<Volume>>::Exec<0>();
 			
 			Invoice_2026().Run(tokenFactory,elementFactory,visitorFactory,path);
+			Invoice_2027().Run(tokenFactory,elementFactory,visitorFactory,path);
 			Invoice_2025().Run(tokenFactory,elementFactory,visitorFactory,path);
 			Invoice_2024().Run(tokenFactory,elementFactory,visitorFactory,path);
 			Invoice_2023().Run(tokenFactory,elementFactory,visitorFactory,path);
