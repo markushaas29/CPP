@@ -24,7 +24,7 @@ NDebug: $(OBJECTS)
 T: 	T.cpp
 	g++ -std=c++2a -o T T.cpp
 
-26: 	26.cpp
+26:	26.cpp
 	g++ -std=c++2a -o 26 26.cpp
 
 A: 	All.cpp
