@@ -47,38 +47,42 @@ class Invoice_2026
 			auto calculatorM = ExtraCostsCalculator<Middle>(account, tokenFactory,elementFactory,visitorFactory,path);
 			auto calculatorT = ExtraCostsCalculator<Top>(account, tokenFactory,elementFactory,visitorFactory,path);
 
-			auto bottom = calculatorB.AdvancedItems(year);
-			assert(bottom[0][0]()->Data()=="Miete");
-			assert(bottom[0][1]()->Data()=="Heiznebenkosten");
-			assert(bottom[0][2]()->Data()=="Nebenkosten");
-			assert(*bottom[1][0]()==Quantity<Sum>{500});
-			assert(*bottom[1][1]()==Quantity<Sum>{135});
-			assert(*bottom[1][2]()==Quantity<Sum>{67});
-			auto mB2026 = calculatorB(year, bM). template To<Quantity<Sum>>();
-			auto costs2 = calculatorB.Costs(year, bM);//. template To<Quantity<Sum>>();
-	  		std::cout<<"Costs \n"<<costs2<<std::endl;
-//			assert(mB2026[0][0]().Equals(Quantity<Sum>{-115.45},0.01));
-//			assert(mB2026[0][1]().Equals(Quantity<Sum>{-115.45},0.01));
-//	  		assert(mB2026[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
-//	  		assert(mB2026[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
-//	  		assert(mB2026[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
-//	  		//assert(mB2026[0][5]().Equals(Quantity<Sum>{-252.59},0.01));
+			auto advancedBottom = calculatorB.AdvancedItems(year);
+			std::cout<<"Advanced advancedBottom :"<<advancedBottom<<std::endl;
+			assert(advancedBottom[0][0]()->Data()=="Miete");
+			assert(advancedBottom[0][1]()->Data()=="Heiznebenkosten");
+			assert(advancedBottom[0][2]()->Data()=="Nebenkosten");
+			assert(*advancedBottom[1][0]()==Quantity<Sum>{500});
+			assert(*advancedBottom[1][1]()==Quantity<Sum>{135});
+			assert(*advancedBottom[1][2]()==Quantity<Sum>{67});
+			
+            auto bottom = calculatorB(year, bM). template To<Quantity<Sum>>();
+		//	auto costs2 = calculatorB.Costs(year, bM);//. template To<Quantity<Sum>>();
+	  		std::cout<<"Bottom :"<<bottom<<std::endl;
+//			assert(bottom[0][0]().Equals(Quantity<Sum>{-115.45},0.01));
+//			assert(bottom[0][1]().Equals(Quantity<Sum>{-115.45},0.01));
+//	  		assert(bottom[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
+//	  		assert(bottom[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
+//	  		assert(bottom[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
+//	  		//assert(bottom[0][5]().Equals(Quantity<Sum>{-252.59},0.01));
 	
-			auto middle = calculatorM.AdvancedItems(year);
-			assert(middle[0][0]()->Data()=="Miete");
-			assert(middle[0][1]()->Data()=="Heiznebenkosten");
-			assert(middle[0][2]()->Data()=="Nebenkosten");
-			assert(*middle[1][0]()==Quantity<Sum>{600});
-			assert(*middle[1][1]()==Quantity<Sum>{0});
-			assert(*middle[1][2]()==Quantity<Sum>{310});
-	  		auto mM2026 = calculatorM(year, bM). template To<Quantity<Sum>>();
+			auto advancedMiddle = calculatorM.AdvancedItems(year);
+            std::cout<<"Advanced advancedMiddle :"<<advancedMiddle<<std::endl;
+			assert(advancedMiddle[0][0]()->Data()=="Miete");
+			assert(advancedMiddle[0][1]()->Data()=="Heiznebenkosten");
+			assert(advancedMiddle[0][2]()->Data()=="Nebenkosten");
+			assert(*advancedMiddle[1][0]()==Quantity<Sum>{600});
+			assert(*advancedMiddle[1][1]()==Quantity<Sum>{0});
+			assert(*advancedMiddle[1][2]()==Quantity<Sum>{310});
+            
+	  		auto middle = calculatorM(year, bM). template To<Quantity<Sum>>();
 			auto advanced = calculatorM.AdvancedItems(year)[1];
-//	  		assert(mM2026[0][0]().Equals(Quantity<Sum>{-173.18},0.01));
-//				assert(mM2026[0][1]().Equals(Quantity<Sum>{-173.18},0.01));
-//	  		assert(mM2026[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
-//	  		assert(mM2026[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
-//	  		assert(mM2026[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
-//				assert(mM2026[0][5]().Equals(Quantity<Sum>{-252,59.18},0.01));
+//	  		assert(middle[0][0]().Equals(Quantity<Sum>{-173.18},0.01));
+//				assert(middle[0][1]().Equals(Quantity<Sum>{-173.18},0.01));
+//	  		assert(middle[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
+//	  		assert(middle[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
+//	  		assert(middle[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
+//				assert(middle[0][5]().Equals(Quantity<Sum>{-252,59.18},0.01));
 	
 	  		auto top = calculatorT(year, bM). template To<Quantity<Sum>>();
 //	  		assert(top[0][0]().Equals(Quantity<Sum>{-57.73},0.01));
@@ -92,7 +96,6 @@ class Invoice_2026
 			hC->Output(year,bM);
 			//auto hC25 = (*hC)(y,bM). template To<Quantity<Sum>>();
 //			assert(hC25[0][0]().Equals(Quantity<Sum>{-227.73},0.01));
-			TypeCounts<Date,IBAN,BIC,Year,Quantity<Sum>, Quantity<Volume>>::Exec<0>();
 		
 			auto e2 = std::chrono::steady_clock::now();
 			std::cout <<year<<" Time Bottom  :"<< std::chrono::duration_cast<std::chrono::milliseconds> (e2 - b1).count() << "[ms]" << std::endl;
