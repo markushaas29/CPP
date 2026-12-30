@@ -59,12 +59,12 @@ class Invoice_2026
             auto bottom = calculatorB(year, bM). template To<Quantity<Sum>>();
 		//	auto costs2 = calculatorB.Costs(year, bM);//. template To<Quantity<Sum>>();
 	  		std::cout<<"Bottom :"<<bottom<<std::endl;
-//			assert(bottom[0][0]().Equals(Quantity<Sum>{-115.45},0.01));
+			assert(bottom[0][0]().Equals(Quantity<Sum>{-114.95},0.01));
 //			assert(bottom[0][1]().Equals(Quantity<Sum>{-115.45},0.01));
-//	  		assert(bottom[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
-//	  		assert(bottom[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
-//	  		assert(bottom[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
-//	  		//assert(bottom[0][5]().Equals(Quantity<Sum>{-252.59},0.01));
+	  		assert(bottom[0][2]().Equals(Quantity<Sum>{-562.54},0.01));
+	  		assert(bottom[0][3]().Equals(Quantity<Sum>{-612.12},0.01));
+	  		assert(bottom[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
+//	  		assert(bottom[0][5]().Equals(Quantity<Sum>{-252.59},0.01));
 	
 			auto advancedMiddle = calculatorM.AdvancedItems(year);
             std::cout<<"Advanced advancedMiddle :"<<advancedMiddle<<std::endl;
@@ -77,12 +77,12 @@ class Invoice_2026
             
 	  		auto middle = calculatorM(year, bM). template To<Quantity<Sum>>();
 			auto advanced = calculatorM.AdvancedItems(year)[1];
-//	  		assert(middle[0][0]().Equals(Quantity<Sum>{-173.18},0.01));
-//				assert(middle[0][1]().Equals(Quantity<Sum>{-173.18},0.01));
-//	  		assert(middle[0][2]().Equals(Quantity<Sum>{-539.76},0.01));
-//	  		assert(middle[0][3]().Equals(Quantity<Sum>{-629.76},0.01));
-//	  		assert(middle[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
-//				assert(middle[0][5]().Equals(Quantity<Sum>{-252,59.18},0.01));
+	  		assert(middle[0][0]().Equals(Quantity<Sum>{-172.43},0.01));
+//			assert(middle[0][1]().Equals(Quantity<Sum>{-173.18},0.01));
+	  		assert(middle[0][2]().Equals(Quantity<Sum>{-562.54},0.01));
+	  		assert(middle[0][3]().Equals(Quantity<Sum>{-612.12},0.01));
+	  		assert(middle[0][4]().Equals(Quantity<Sum>{-252.59},0.01));
+//			assert(middle[0][5]().Equals(Quantity<Sum>{-252,59.18},0.01));
 	
 	  		auto top = calculatorT(year, bM). template To<Quantity<Sum>>();
 //	  		assert(top[0][0]().Equals(Quantity<Sum>{-57.73},0.01));
